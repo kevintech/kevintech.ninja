@@ -56,7 +56,7 @@ npm run check:browser
 `netlify.toml` pins the runtime and runs unit tests, production build, and generated
 output checks before publishing `public/`. `scripts/prepare-deploy.js` adds
 `X-Robots-Tag: noindex, nofollow` only to Netlify deploy-preview and branch-deploy
-contexts. Canonical URLs always point to the production domain. Missing routes
+contexts, and removes the retired starter favicon from restored build output. Canonical URLs always point to the production domain. Missing routes
 use Gatsby's generated `404.html`; no catch-all SPA rewrite is configured.
 
 The production branch, custom domain, HTTPS/domain redirects, environment

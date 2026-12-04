@@ -62,7 +62,7 @@ sending it to employers.
 
 - Clean `npm ci` succeeded under Node 24.20.0/npm 11.19.0, including the approved native install scripts.
 - Production build succeeds. Generated-output checks pass for seven routes, all three articles, metadata and image files, the manifest/favicon, RSS, sitemap, and robots.txt.
-- Seven Node regression tests pass for feed identity, metadata, JSON-LD escaping, keyboard-focusable code, and context-specific deploy headers.
+- Eight Node regression tests pass for feed identity, metadata, JSON-LD escaping, keyboard-focusable code, and context-specific deploy headers.
 - Chromium checks pass for seven routes at 320, 768, and 1280px with no automated WCAG A/AA violations. They also verify keyboard skip navigation, client-side blog/previous-post/resume navigation, print visibility and code wrapping, opt-in motion, runtime errors, and genuine HTTP 404 responses. Automated checks complement manual review; they do not constitute a complete accessibility certification.
 - Compared the generated RSS GUIDs against the live feed: all three match. A committed fixture protects those published paths and identifiers independently of current content discovery.
 - A fresh code review identified article identity, post-order assumptions, print handling, and URL-preservation checks; these were corrected with regression checks. Inspected a homepage screenshot and generated a printable resume locally.
@@ -70,3 +70,18 @@ sending it to employers.
 - Hosted Netlify preview/HTTP header behavior and GitHub-hosted workflow execution still require verification after push. Local install output retains upstream deprecation/experimental React peer warnings; this machine also emits an optional libvips/OpenSlide warning without blocking the build.
 
 Dependency audit after compatible updates: **60 affected package entries: 35 high, 15 moderate, 10 low, zero critical**, compared with 112 originally. This includes Gatsby/plugin/build-tool chains. Remaining leaf advisories involve GraphQL utilities/Immutable, old pinned Lodash and serializer packages, Sharp/libvips, development-server middleware, and related parsers. npm proposes incompatible Gatsby/plugin downgrades for many entries; those were deliberately not applied. Use only trusted repository content/build inputs, keep development servers local, and reassess Gatsby versus Astro if these inherited dependencies remain unmaintained. This is not a claim that every entry is unreachable or that the site has no vulnerabilities.
+
+## Cached deploy follow-up
+
+Both GitHub Actions runs passed for the enhancements commit, while Netlify's
+preview reported failure. The detailed Netlify log was not accessible through the
+available connection. A cache-specific failure was independently reproduced:
+restoring the previous release's `public/favicon.ico` caused the generated-output
+check to fail, even though a clean build passed.
+
+`scripts/prepare-deploy.js` now removes that retired starter asset before checking
+the output. A regression test verifies cleanup is repeatable and preserves the
+branded PNG. The full build/check pipeline was verified with the old icon seeded
+in `public/` and `CONTEXT=deploy-preview`. This confirms the cache bug is fixed;
+it does not establish the private deploy log's error until a hosted retry succeeds
+or the log is provided.
