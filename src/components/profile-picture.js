@@ -26,11 +26,18 @@ const ProfilePicture = () => {
         }
       }
     }
-  `);
+  `)
 
   const image = getImage(data.avatar)
 
-  return <GatsbyImage image={image} alt={`Profile Picture`} class="profile-picture" />
+  return (
+    <GatsbyImage
+      image={image}
+      alt={`Kevin Herrarte`}
+      className="profile-picture"
+      loading="eager"
+    />
+  )
   // return <Img fluid={data.placeholderImage.childImageSharp.fluid} />
 }
 

@@ -6,7 +6,14 @@ keywords: ["oracle apex", "lottie", "animations", "web development", "mobile dev
 
 Animations are a great way to enhance the user experience and make applications more engaging. Lottie, an animation file format developed by Airbnb, allows designers to create scalable, high-quality animations that can be easily integrated into web applications. In this tutorial, we'll explore how you can use the APEX Lottie Animation plugins to seamlessly integrate and control these animations within your Oracle APEX applications.
 
-![Lottie Animations](https://raw.githubusercontent.com/kevintech/apex_lottie_animations/main/assets/4.gif)
+<details>
+<summary>Show lottie animation example (animated image)</summary>
+
+![Lottie animation example](https://raw.githubusercontent.com/kevintech/apex_lottie_animations/main/assets/4.gif)
+
+[Open the animation directly](https://raw.githubusercontent.com/kevintech/apex_lottie_animations/main/assets/4.gif)
+
+</details>
 
 ## What is Lottie?
 

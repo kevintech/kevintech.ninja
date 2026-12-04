@@ -5,21 +5,21 @@
 
 .education li > .education__certificates {
   display: block;
-  text-align: justify;
+  text-align: left;
 }
 
 .education li > .education__certificates > a,
 .education li > .education__certificates > a:visited {
-  color: var(--color-primary, #209CEE);
+  color: var(--color-primary, #209cee);
   margin: 0 0.75em 0 0;
 }
 
 .education li > .education__certificates > a::after {
-  content: ',';
+  content: ",";
 }
 
 .education li > .education__date {
-  color: #999999;
+  color: #4f5969;
   display: block;
 }
 

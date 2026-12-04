@@ -4,7 +4,7 @@ import { Link, graphql } from "gatsby"
 import Bio from "../components/bio"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
-import KscopeBanner from "../components/kscope-banner"
+import { makeCodeBlocksFocusable } from "../utils/article-html"
 
 const BlogPostTemplate = ({
   data: { previous, next, site, markdownRemark: post },
@@ -24,12 +24,13 @@ const BlogPostTemplate = ({
           <p>{post.frontmatter.date}</p>
         </header>
         <section
-          dangerouslySetInnerHTML={{ __html: post.html }}
+          dangerouslySetInnerHTML={{
+            __html: makeCodeBlocksFocusable(post.html),
+          }}
           itemProp="articleBody"
         />
         <hr />
         <footer>
-          <KscopeBanner />
           <Bio />
         </footer>
       </article>
@@ -66,10 +67,13 @@ const BlogPostTemplate = ({
 export const Head = ({ data: { markdownRemark: post } }) => {
   return (
     <Seo
+      pathname={post.fields.slug}
+      type="BlogPosting"
       title={post.frontmatter.title}
       description={post.frontmatter.description || post.excerpt}
       keywords={post.frontmatter.keywords}
-      datePublished={post.frontmatter.date}
+      datePublished={post.frontmatter.datePublished}
+      dateModified={post.frontmatter.dateModified}
     />
   )
 }
@@ -89,11 +93,16 @@ export const pageQuery = graphql`
     }
     markdownRemark(id: { eq: $id }) {
       id
+      fields {
+        slug
+      }
       excerpt(pruneLength: 160)
       html
       frontmatter {
         title
         date(formatString: "MMMM DD, YYYY")
+        datePublished: date
+        dateModified
         description
         keywords
       }

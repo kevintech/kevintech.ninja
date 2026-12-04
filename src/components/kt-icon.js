@@ -26,11 +26,13 @@ const KTIcon = () => {
         }
       }
     }
-  `);
+  `)
 
   const image = getImage(data.avatar)
 
-  return <GatsbyImage image={image} alt={`Profile Picture`} class="kt-icon" />
+  return (
+    <GatsbyImage image={image} alt={`Kevin Herrarte`} className="kt-icon" />
+  )
   // return <Img fluid={data.placeholderImage.childImageSharp.fluid} />
 }
 

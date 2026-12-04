@@ -14,4 +14,11 @@ I’m excited to share this journey with you. Let’s explore and build together
 
 Stay tuned for more!
 
-![](https://media.giphy.com/media/3boPPdHk2ueo8/giphy.gif)
+<details>
+<summary>Show welcome animation (animated image)</summary>
+
+![Welcome animation](https://media.giphy.com/media/3boPPdHk2ueo8/giphy.gif)
+
+[Open the animation directly](https://media.giphy.com/media/3boPPdHk2ueo8/giphy.gif)
+
+</details>

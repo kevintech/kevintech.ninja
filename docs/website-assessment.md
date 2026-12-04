@@ -1,6 +1,6 @@
 # Website assessment and integration plan
 
-Reviewed on 2026-12-04. This is an assessment, not a completed dependency upgrade or framework migration.
+Reviewed on 2026-12-04. This records the original assessment before implementation. See the [enhancements implementation record](enhancements.md) for changes, verification, and remaining limits.
 
 ## Recommendation
 

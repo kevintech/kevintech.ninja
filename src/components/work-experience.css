@@ -1,7 +1,7 @@
 .work_experience {
   list-style: none;
   margin: 1.58rem 0;
-  text-align: justify;
+  text-align: left;
 }
 
 .work_experience > li {
@@ -12,7 +12,7 @@
 
 .work_experience > li::before {
   background: #999999;
-  content: ' ';
+  content: " ";
   height: 80%;
   left: 4px;
   position: absolute;
@@ -21,20 +21,20 @@
 }
 
 .work_experience li > .work_experience__company {
-  color: var(--color-primary, #209CEE);
+  color: var(--color-primary, #209cee);
   display: block;
   font-weight: 500;
 }
 
 .work_experience li > .work_experience__date {
-  color: #999999;
+  color: #4f5969;
   display: block;
 }
 
 .work_experience li > .work_experience__date::before {
   background: #999999;
   border-radius: 100%;
-  content: ' ';
+  content: " ";
   height: 8px;
   left: 0;
   position: absolute;

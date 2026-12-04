@@ -1,6 +1,6 @@
 import React from "react"
 import { Link, useStaticQuery, graphql } from "gatsby"
-import styles from "./latest-news.css";
+import "./latest-news.css"
 
 function LatestNews() {
   const data = useStaticQuery(
@@ -26,9 +26,7 @@ function LatestNews() {
 
   return (
     <div className="latest_news">
-      <h4 style={{
-          marginTop: 0,
-        }}>Recent Post</h4>
+      <h2 className="recent-post-heading">From the blog</h2>
       <ol style={{ listStyle: `none` }}>
         {posts.map(post => {
           const title = post.frontmatter.title || post.fields.slug

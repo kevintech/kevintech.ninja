@@ -85,8 +85,10 @@ module.exports = {
                 return Object.assign({}, node.frontmatter, {
                   description: node.excerpt,
                   date: node.frontmatter.date,
-                  url: site.siteMetadata.siteUrl + node.fields.slug,
-                  guid: site.siteMetadata.siteUrl + node.fields.slug,
+                  url: new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                    .href,
+                  guid: new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                    .href,
                   custom_elements: [{ "content:encoded": node.html }],
                 })
               })
@@ -120,8 +122,7 @@ module.exports = {
             url: path,
             changefreq: `weekly`,
             priority: 0.7,
-            lastmod: new Date().toISOString(),
-          };
+          }
         },
       },
     },
@@ -130,11 +131,11 @@ module.exports = {
       options: {
         name: `KevinTech's Blog`,
         short_name: `KevinTech`,
-        start_url: `/blog`,
+        start_url: `/`,
         background_color: `#ffffff`,
         // This will impact how browsers show your PWA/website
         // https://css-tricks.com/meta-theme-color-and-trickery/
-        // theme_color: `#663399`,
+        theme_color: `#831790`,
         display: `minimal-ui`,
         icon: `src/images/kevintech-icon.png`, // This path is relative to the root of the site.
       },
