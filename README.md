@@ -1,3 +1,14 @@
+# Kevin Herrarte's website and blog
+
+The personal website lives on `kevintech-netlify-release`; `master` currently
+contains the original Gatsby starter baseline. See the
+[website assessment and integration plan](docs/website-assessment.md) for the
+Gatsby recommendation, upstream synchronization findings, prioritized
+improvements, effort estimates, and functionality checks.
+
+The starter instructions below are retained for reference; deployment settings
+and the supported Node version still need to be verified for this site.
+
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
   <a href="https://www.gatsbyjs.com">
