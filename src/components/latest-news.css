@@ -1,24 +1,31 @@
 .latest_news {
-  border-color: var(--color-accent);
-  border-radius: var(--spacing-3);
-  border-style: solid;
-  border-width: 1px;
-  box-shadow: 0 0 var(--spacing-2) rgba(0, 0, 0, 0.125);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-4);
+  border: 1px solid var(--pink-flamingo-100);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #fdf7ff, #fff);
+  padding: 1.5rem;
+  margin-top: 2.5rem;
 }
-
+.latest_news .post-list-item {
+  margin: 1rem 0 1.5rem;
+}
+.latest_news .post-list-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.latest_news .post-list-item small {
+  color: var(--color-text-light);
+}
+.latest_news ol,
+.latest_news li {
+  margin-bottom: 0;
+}
 .all_posts_link {
-  background-color: var(--color-button);
-  border-radius: var(--spacing-4);
-  color: var(--color-button-accent);
+  border-radius: 1.5rem;
+  color: #fff;
   display: inline-block;
-  font-family: var(--font-heading);
-  font-size: var(--fontSize-0);
-  font-weight: var(--fontWeight-black);
-  letter-spacing: 2px;
-  padding-block: var(--spacing-2);
-  padding-inline: var(--spacing-4);
+  font: 600 0.8rem var(--font-heading);
+  letter-spacing: 0.04em;
+  padding: 0.7rem 1rem;
   text-decoration: none;
-  text-transform: uppercase;
 }

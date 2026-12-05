@@ -60,6 +60,46 @@ async function checkBrowser() {
     const page = await context.newPage()
     const errors = []
     page.on("pageerror", e => errors.push(e.message))
+    await page.goto(base)
+    await page.evaluate(() => document.fonts.ready)
+    const identity = await page.evaluate(() => {
+      const portrait = document
+        .querySelector(".profile-frame")
+        .getBoundingClientRect()
+      const wrapper = document
+        .querySelector(".global-wrapper")
+        .getBoundingClientRect()
+      return {
+        background: getComputedStyle(document.body).backgroundImage,
+        font: getComputedStyle(document.body).fontFamily,
+        portraitOffset: Math.abs(
+          portrait.left +
+            portrait.width / 2 -
+            (wrapper.left + wrapper.width / 2)
+        ),
+        loadedFont: [...document.fonts].some(
+          font => font.family.includes("Montserrat") && font.status === "loaded"
+        ),
+      }
+    })
+    assert.match(
+      identity.background,
+      /radial-gradient/,
+      "Retain the original purple gradient identity"
+    )
+    assert.match(
+      identity.font,
+      /Montserrat Variable/,
+      "Use the intended Montserrat font"
+    )
+    assert.ok(
+      identity.loadedFont,
+      "The brand font must load, not silently fall back"
+    )
+    assert.ok(
+      identity.portraitOffset < 2,
+      "Keep the portrait centered in the original composition"
+    )
     const slugs = fs
       .readdirSync("content/blog")
       .filter(s => fs.existsSync(`content/blog/${s}/index.md`))
@@ -178,6 +218,18 @@ async function checkBrowser() {
     assert.deepEqual(errors, [], "Browser runtime errors")
     if (process.env.SCREENSHOT_DIR) {
       fs.mkdirSync(process.env.SCREENSHOT_DIR, { recursive: true })
+      for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto(base)
+        await page.evaluate(() => document.fonts.ready)
+        await page.screenshot({
+          path: `${process.env.SCREENSHOT_DIR}/home-${width}.png`,
+          fullPage: true,
+        })
+        await page.screenshot({
+          path: `${process.env.SCREENSHOT_DIR}/home-${width}-top.png`,
+        })
+      }
       await page.goto(base)
       await page.screenshot({
         path: `${process.env.SCREENSHOT_DIR}/home.png`,
