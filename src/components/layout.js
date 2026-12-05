@@ -25,7 +25,6 @@ const Layout = ({ location, title, children }) => {
         <Link to="/resume/" activeClassName="active">
           Resume
         </Link>
-        <a href="mailto:hello@kevintech.ninja">Contact</a>
       </nav>
       <header className="global-header">
         {isRootPath ? (
@@ -34,7 +33,7 @@ const Layout = ({ location, title, children }) => {
               <ProfilePicture />
             </div>
             <h1 className="home-title">{title}</h1>
-            <p className="home-role">Full-stack Software Engineer</p>
+            <p className="home-role">Software Architect</p>
           </div>
         ) : isBlogPath ? (
           <h1 className="main-heading">{title}</h1>
@@ -50,7 +49,9 @@ const Layout = ({ location, title, children }) => {
       <footer className="global-footer">
         <p>
           <Link to="/">Home</Link> · <Link to="/blog/">Blog</Link> ·{" "}
-          <Link to="/resume/">Resume</Link> · <a href="/rss.xml">RSS</a>
+          <Link to="/resume/">Resume</Link> · <a href="/rss.xml">RSS</a> ·{" "}
+          <a href="mailto:hello@kevintech.ninja">Email</a> ·{" "}
+          <a href="https://instagram.com/kevintech.ninja">Instagram</a>
         </p>
         © {new Date().getFullYear()} Kevin Herrarte. Built with{" "}
         <a href="https://www.gatsbyjs.com">Gatsby</a>.

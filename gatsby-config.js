@@ -9,14 +9,14 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `Kevin Herrarte ~ Full-stack Software Engineer`,
+    title: `Kevin Herrarte ~ Software Architect`,
     blogTitle: `KevinTech's Blog`,
     author: {
       name: `Kevin Herrarte`,
       email: `hello@kevintech.ninja`,
       summary: `a Software Engineer who loves to code every day.`,
     },
-    description: `Software Engineer passionate about creating seamless user experiences through front-end and back-end development.`,
+    description: `Software Architect building Oracle APEX, PL/SQL, and JavaScript web and mobile solutions. Explore projects, writing, and professional experience.`,
     siteUrl: `https://kevintech.ninja/`,
     social: {
       twitter: `kevin_tech`,

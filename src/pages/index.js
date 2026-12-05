@@ -5,9 +5,6 @@ import Seo from "../components/seo"
 import CareerSummary from "../components/career-summary"
 import LatestNews from "../components/latest-news"
 import ContactLinks from "../components/contact-links"
-import Skills from "../components/skills"
-import WorkExperience from "../components/work-experience"
-import Education from "../components/education"
 import Projects from "../components/projects"
 import Speaking from "../components/speaking"
 
@@ -19,15 +16,29 @@ export default function Home({ location }) {
         <a className="action-button" href="mailto:hello@kevintech.ninja">
           Get in touch
         </a>
-        <Link to="/resume/">View printable resume</Link>
+        <Link to="/resume/">View resume</Link>
       </div>
-      <ContactLinks />
+      <ContactLinks compact />
       <Projects />
       <LatestNews />
       <Speaking />
-      <Skills />
-      <WorkExperience />
-      <Education />
+      <section id="career-summary" aria-labelledby="career-heading">
+        <h2 id="career-heading">Architecture through delivery</h2>
+        <p>
+          My experience spans healthcare, finance, energy, and business
+          applications—from customer-facing interfaces and system integrations
+          to mobile approvals and legacy modernization.
+        </p>
+        <p>
+          At Viscosity North America, I lead Oracle-platform solutions with
+          agile teams. Earlier roles at Autoweb and Research Mobile built my
+          foundation in web performance, front-end engineering, and end-to-end
+          software delivery.
+        </p>
+        <Link to="/resume/">
+          Explore my experience and technical background →
+        </Link>
+      </section>
     </Layout>
   )
 }
@@ -41,7 +52,7 @@ export const Head = () => (
       "react",
       "plsql",
       "oracle apex",
-      "software engineer",
+      "software architect",
     ]}
   />
 )

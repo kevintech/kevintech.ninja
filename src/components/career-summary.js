@@ -2,12 +2,11 @@ import * as React from "react"
 
 export default function CareerSummary() {
   return (
-    <p>
+    <p className="career-introduction">
       Software Architect at{" "}
-      <a href="https://viscosityna.com/">Viscosity North America</a>, building
-      web and mobile solutions with a focus on Oracle APEX, JavaScript, and
-      full-stack development. My career spans software design, development, and
-      delivery, with experience dating to 2009.
+      <a href="https://viscosityna.com/">Viscosity North America</a>, turning
+      complex business workflows into practical web and mobile applications with
+      Oracle APEX, PL/SQL, and JavaScript.
     </p>
   )
 }

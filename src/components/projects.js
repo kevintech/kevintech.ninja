@@ -12,7 +12,11 @@ export default function Projects() {
       </p>
       <div className="project-grid">
         <article className="project-card">
-          <div className="project-preview">
+          <Link
+            to="/oracle-apex-passkeys/"
+            className="project-preview"
+            aria-label="Explore the passkey implementation and screenshots"
+          >
             <StaticImage
               src="../../content/blog/oracle-apex-passkeys/plugin-enroll.png"
               alt="Oracle APEX passkey enrollment plugin settings"
@@ -20,13 +24,13 @@ export default function Projects() {
               sizes="(max-width: 520px) calc(100vw - 5rem), 140px"
               formats={["auto", "webp", "avif"]}
             />
-          </div>
+          </Link>
           <div className="project-body">
             <h3>Passwordless authentication for Oracle APEX</h3>
             <p>
               Co-created with Viscosity North America, this plugin brings
               FIDO2/WebAuthn passkey enrollment and authentication to APEX
-              applications.
+              applications—so users can enroll and sign in without a password.
             </p>
             <p className="project-tech">
               Oracle APEX · PL/SQL · JavaScript · WebAuthn
@@ -40,7 +44,11 @@ export default function Projects() {
           </div>
         </article>
         <article className="project-card">
-          <div className="project-preview">
+          <Link
+            to="/lottie-animations-oracle-apex-plugin/"
+            className="project-preview"
+            aria-label="Explore the Lottie implementation and screenshots"
+          >
             <StaticImage
               src="../../content/blog/lottie-animations-oracle-apex-plugin/lottie-region-plugin.png"
               alt="Lottie animation region plugin in Oracle APEX"
@@ -48,13 +56,14 @@ export default function Projects() {
               sizes="(max-width: 520px) calc(100vw - 5rem), 140px"
               formats={["auto", "webp", "avif"]}
             />
-          </div>
+          </Link>
           <div className="project-body">
             <h3>Lottie animations in Oracle APEX</h3>
             <p>
               I built region and dynamic action plugins for adding and
               controlling Lottie animations in APEX, including loading
-              indicators and success feedback.
+              indicators and success feedback configured through APEX regions
+              and dynamic actions.
             </p>
             <p className="project-tech">Oracle APEX · JavaScript · Lottie</p>
             <div className="project-links">

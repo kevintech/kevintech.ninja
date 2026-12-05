@@ -43,9 +43,13 @@ npm run check:browser
   from machine-readable metadata. Articles and their HTML are author-controlled.
 - Homepage: `src/pages/index.js`. Projects and speaking history:
   `src/components/projects.js` and `src/components/speaking.js`.
-- Employment and education are shared between home and `/resume/`. The resume's
-  print button supports printing or saving as PDF without maintaining a second
-  copy of employment history. Review the output before sharing it.
+- Home shows a short career overview. The detailed resume uses
+  `src/data/resume.js` for employment, grouped technical tools, education, and
+  eight Viscosity engagements. Project durations describe involvement and are
+  not a sequential timeline. Research Mobile's end year is confirmed as 2016.
+- The `/resume/` print button saves a concise professional resume as PDF. Expanded
+  engagement details and additional training remain available online and are
+  omitted from the concise print layout. Review the output before sharing it.
 - Certificate placeholders are intentionally retained for verified links later.
 - Update author/domain/social information in `gatsby-config.js`. The portrait
   used for social previews is generated at 1200 × 630 from `photo25.jpg`.

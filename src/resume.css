@@ -1,0 +1,208 @@
+.resume h1 {
+  margin-top: 0;
+}
+.resume-role {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+.resume .contact_links {
+  margin-bottom: 1.5rem;
+}
+.resume section > h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--pink-flamingo-100);
+}
+.technical-tools {
+  margin: 0;
+}
+.technical-tools > div {
+  margin-bottom: 0.9rem;
+}
+.technical-tools dt {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.technical-tools dd {
+  margin: 0.2rem 0 0;
+  line-height: 1.65;
+}
+.employment-header {
+  margin-bottom: 0.75rem;
+}
+.employment-header .work_experience__date {
+  display: block;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+.employment-header .work_experience__position {
+  margin: 0.3rem 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.employment-header .work_experience__company {
+  display: block;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+.resume .work_experience > li {
+  margin-bottom: 2rem;
+}
+.role-highlights {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.role-highlights > li,
+.engagement-list ul > li {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+.engagement-details {
+  margin-top: 1rem;
+}
+.engagement-details > summary,
+.additional-training > summary {
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  line-height: 1.6;
+}
+.engagement-list {
+  list-style: none;
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--pink-flamingo-100);
+}
+.engagement-list > li {
+  margin-bottom: 1.5rem;
+}
+.engagement-list h4 {
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+  line-height: 1.5;
+}
+.engagement-duration {
+  margin: 0 0 0.6rem;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+.engagement-list ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.resume .education__title {
+  font-size: 1rem;
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}
+.additional-training {
+  margin-top: 1rem;
+}
+.additional-training > p {
+  margin-top: 1rem;
+}
+.additional-training .education {
+  margin-bottom: 0;
+}
+@media (max-width: 480px) {
+  .resume .work_experience > li {
+    padding-left: 1.2rem;
+  }
+  .resume h1 {
+    font-size: 1.9rem;
+  }
+}
+@media print {
+  .resume {
+    font-size: 9.5pt;
+  }
+  .resume h1 {
+    font-size: 24pt;
+    padding: 0;
+  }
+  .resume-role {
+    font-size: 12pt;
+    margin: 0.25rem 0 0.6rem;
+  }
+  .resume .contact_links {
+    font-size: 8.5pt;
+    margin-bottom: 0.8rem;
+  }
+  .resume a[data-print-url]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+  }
+  .resume section > h2 {
+    font-size: 12pt;
+    margin: 1rem 0 0.5rem;
+    padding-bottom: 0.25rem;
+    border-color: #aaa;
+  }
+  .resume p,
+  .resume li,
+  .technical-tools dd {
+    line-height: 1.4;
+  }
+  .resume section > p {
+    margin-bottom: 0.5rem;
+  }
+  .technical-tools > div {
+    margin-bottom: 0.35rem;
+  }
+  .technical-tools dt {
+    display: inline;
+    color: #111;
+  }
+  .technical-tools dt::after {
+    content: ": ";
+  }
+  .technical-tools dd {
+    display: inline;
+    margin: 0;
+  }
+  .resume .work_experience {
+    margin: 0;
+  }
+  .resume .work_experience > li {
+    padding-left: 0;
+    margin-bottom: 0.8rem;
+    break-inside: auto;
+  }
+  .resume .work_experience > li::before,
+  .resume .work_experience__date::before {
+    display: none;
+  }
+  .employment-header {
+    break-inside: avoid;
+    break-after: avoid;
+    margin-bottom: 0.35rem;
+  }
+  .employment-header .work_experience__position {
+    font-size: 10.5pt;
+    margin: 0.1rem 0;
+    color: #111;
+  }
+  .employment-header .work_experience__company,
+  .employment-header .work_experience__date {
+    color: #111;
+  }
+  .role-highlights > li {
+    margin-bottom: 0.25rem;
+    break-inside: avoid;
+  }
+  .engagement-details,
+  .additional-training {
+    display: none !important;
+  }
+  .resume .education {
+    margin: 0;
+  }
+  .resume .education > li {
+    margin-bottom: 0.6rem;
+  }
+  .resume .education__title {
+    font-size: 10pt;
+    margin: 0.1rem 0;
+  }
+}

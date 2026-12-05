@@ -142,7 +142,27 @@ async function checkBrowser() {
         )
       }
     }
+    await page.setViewportSize({ width: 390, height: 900 })
     await page.goto(base)
+    const projectTop = await page
+      .locator("#projects-heading")
+      .evaluate(element => element.getBoundingClientRect().top)
+    assert.ok(
+      projectTop < 800,
+      `Reach project evidence sooner on mobile (${projectTop}px)`
+    )
+    assert.equal(await page.locator(".work_experience").count(), 0)
+    assert.equal(await page.locator(".education").count(), 0)
+    assert.equal(
+      await page
+        .locator('.primary-actions a[href="mailto:hello@kevintech.ninja"]')
+        .count(),
+      1
+    )
+    assert.equal(
+      await page.locator('.contact_links a[href^="mailto:"]').count(),
+      0
+    )
     await page.keyboard.press("Tab")
     assert.equal(await page.locator(":focus").textContent(), "Skip to content")
     await page.keyboard.press("Enter")
@@ -175,7 +195,39 @@ async function checkBrowser() {
       .click()
     await page.waitForURL("**/resume/")
     await page.locator(".resume .work_experience").waitFor()
+    await page.locator(".engagement-details > summary").click()
+    const resumeContract = require("../tests/fixtures/resume-contract.json")
+    for (const name of resumeContract.engagements) {
+      assert.equal(
+        await page.getByRole("heading", { name, exact: true }).isVisible(),
+        true
+      )
+    }
+    assert.equal(
+      await page
+        .getByRole("heading", {
+          name: "Litigation Management System",
+          exact: true,
+        })
+        .isVisible(),
+      true
+    )
+    assert.match(
+      await page.locator(".research-mobile").textContent(),
+      /2011.*2016/s
+    )
+    const expandedResume = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze()
+    assert.deepEqual(
+      expandedResume.violations.map(violation => violation.id),
+      [],
+      "Expanded project history remains accessible"
+    )
     await page.emulateMedia({ media: "print" })
+    assert.equal(await page.locator(".engagement-details").isVisible(), false)
+    assert.equal(await page.locator(".technical-tools").isVisible(), true)
+    assert.equal(await page.locator(".additional-training").isVisible(), false)
     assert.equal(await page.locator(".print-controls").isVisible(), false)
     assert.equal(await page.locator(".site-nav").isVisible(), false)
     assert.ok((await page.locator(".work_experience > li").count()) >= 5)

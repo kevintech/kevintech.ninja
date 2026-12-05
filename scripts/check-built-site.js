@@ -120,6 +120,56 @@ assert.match(
 )
 const home = cheerio.load(read("index.html"))
 assert.equal(home("#projects .project-card").length, 2)
+assert.equal(
+  home(".work_experience").length,
+  0,
+  "Keep full employment history on the resume"
+)
+assert.equal(
+  home(".education").length,
+  0,
+  "Keep full education history on the resume"
+)
+assert.ok(
+  home('#career-summary a[href="/resume/"]').length,
+  "Link the career overview to the full resume"
+)
+const resume = cheerio.load(read("resume/index.html"))
+const resumeContract = require("../tests/fixtures/resume-contract.json")
+for (const id of resumeContract.employerIds) {
+  assert.equal(
+    resume(`.work_experience > li.${id}`).length,
+    1,
+    `Preserve employer: ${id}`
+  )
+}
+const engagementNames = resume(".engagement-list h4")
+  .toArray()
+  .map(heading => resume(heading).text())
+for (const name of resumeContract.engagements) {
+  assert.equal(
+    engagementNames.filter(value => value === name).length,
+    1,
+    `Preserve engagement: ${name}`
+  )
+}
+assert.match(
+  resume(".technical-tools").text(),
+  /Express\.js/,
+  "Retain existing Express experience"
+)
+assert.match(resume(".research-mobile").text(), /2011.*2016/)
+assert.match(
+  resume(".education").text(),
+  /Master of Science.*Computing and Information Technology/s
+)
+assert.match(resume(".education").text(), /2016.*2017/s)
+assert.equal(
+  resume('.education__certificates a[href="#"]').length,
+  12,
+  "Leave certificate placeholders intact"
+)
+
 assert.ok(home("#speaking").text().includes("Past event"))
 assert.ok(!home("body").text().includes("I'm Speaking at Kscope 2025"))
 const manifest = JSON.parse(read("manifest.webmanifest"))

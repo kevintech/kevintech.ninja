@@ -856,3 +856,48 @@ main > .latest_news {
     box-shadow: none;
   }
 }
+
+/* Keep home a concise introduction; full career detail lives on the resume. */
+.global-wrapper[data-is-root-path="true"] .global-header {
+  margin-bottom: 1.5rem;
+}
+.career-introduction {
+  margin-bottom: 1.1rem;
+}
+.global-wrapper[data-is-root-path="true"] .primary-actions {
+  margin-block: 0.75rem 1rem;
+}
+.global-wrapper[data-is-root-path="true"] .contact_links {
+  margin-bottom: 1.25rem;
+}
+#career-summary {
+  margin-bottom: 1rem;
+}
+#career-summary p {
+  margin-bottom: 1rem;
+}
+a.project-preview {
+  display: block;
+  outline-offset: 4px;
+}
+@media (max-width: 520px) {
+  .global-wrapper[data-is-root-path="true"] {
+    padding-top: 1.5rem;
+  }
+  .global-wrapper[data-is-root-path="true"] .site-nav {
+    margin-bottom: 1.5rem;
+  }
+  .global-wrapper[data-is-root-path="true"] .profile-frame {
+    width: 144px;
+    margin-bottom: 1.1rem;
+  }
+  .global-wrapper[data-is-root-path="true"] .home-role {
+    margin-bottom: 0;
+  }
+  .global-wrapper[data-is-root-path="true"] .global-header {
+    margin-bottom: 1.5rem;
+  }
+  .global-wrapper[data-is-root-path="true"] main > #projects > h2 {
+    margin-top: 2rem;
+  }
+}
