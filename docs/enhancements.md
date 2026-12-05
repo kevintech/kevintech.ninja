@@ -24,8 +24,8 @@ retained as the original findings and estimates; this document records the resul
 - Added two project case studies backed by existing articles, local screenshots,
   plugin repository links, and implementation guides. No invented usage metrics,
   client outcomes, demo URLs, slides, or recordings were added.
-- Moved Kscope 2025 promotion into dated historical speaking content, with the
-  original announcement retained in an expandable section. Removed the upcoming
+- Replaced Kscope promotion with dated Kscope 2025 and Kscope 2024 speaking
+  entries. Removed the speaker badge/expandable announcement and the upcoming
   banner from article footers.
 - Added a shared career introduction based on the existing current Software
   Architect job entry and the recorded 2009 career start. Added a printable

@@ -607,6 +607,9 @@ summary {
   background: #fdf7ff;
   border-radius: 0 0.75rem 0.75rem 0;
 }
+.speaking-entry + .speaking-entry {
+  margin-top: 1rem;
+}
 .speaking-entry .eyebrow {
   margin-bottom: 0.75rem;
 }
