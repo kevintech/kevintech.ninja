@@ -128,6 +128,26 @@ async function checkBrowser() {
           false,
           `Horizontal overflow: ${width}px ${route}`
         )
+        assert.equal(
+          await page.locator("h1").count(),
+          1,
+          `One visible page title: ${route}`
+        )
+        if (
+          width <= 768 &&
+          (route === "/blog/" || slugs.some(slug => route === `/${slug}/`))
+        ) {
+          const margins = await page.locator("main").evaluate(element => {
+            const rect = element.getBoundingClientRect()
+            return { left: rect.left, right: window.innerWidth - rect.right }
+          })
+          if (width <= 672) {
+            assert.ok(
+              margins.left >= 19 && margins.right >= 19,
+              `Mobile reading gutters: ${route}`
+            )
+          }
+        }
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
           .analyze()
@@ -287,6 +307,20 @@ async function checkBrowser() {
         path: `${process.env.SCREENSHOT_DIR}/home.png`,
         fullPage: true,
       })
+      for (const [name, route] of [
+        ["blog", "/blog/"],
+        ["article", "/oracle-apex-passkeys/"],
+      ]) {
+        await page.setViewportSize({ width: 390, height: 900 })
+        await page.goto(base + route)
+        await page.screenshot({
+          path: `${process.env.SCREENSHOT_DIR}/${name}-mobile.png`,
+          fullPage: true,
+        })
+        await page.screenshot({
+          path: `${process.env.SCREENSHOT_DIR}/${name}-mobile-top.png`,
+        })
+      }
       await page.goto(base + "/resume/")
       await page.emulateMedia({ media: "print" })
       await page.pdf({

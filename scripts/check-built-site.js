@@ -26,6 +26,14 @@ for (const route of routes) {
     read(route === "/404.html" ? "404.html" : route + "index.html")
   )
   assert.ok($("title").text(), `Missing title: ${route}`)
+  assert.equal($("h1").length, 1, `One page title: ${route}`)
+  if (route !== "/")
+    assert.equal(
+      $(".global-header").length,
+      0,
+      `Avoid a second title-like header: ${route}`
+    )
+
   assert.equal(
     $('link[rel="canonical"]').attr("href"),
     origin + route,

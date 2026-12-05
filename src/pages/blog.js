@@ -1,7 +1,6 @@
 import * as React from "react"
 import { Link, graphql } from "gatsby"
 
-import Bio from "../components/bio"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
@@ -11,8 +10,10 @@ const BlogIndex = ({ data, location }) => {
 
   if (posts.length === 0) {
     return (
-      <Layout location={location} title={siteTitle}>
-        <Bio />
+      <Layout location={location} title={siteTitle} pageType="blog">
+        <header className="blog-index-header">
+          <h1 className="main-heading">{siteTitle}</h1>
+        </header>
         <p>
           No blog posts found. Add markdown posts to "content/blog" (or the
           directory you specified for the "gatsby-source-filesystem" plugin in
@@ -23,9 +24,15 @@ const BlogIndex = ({ data, location }) => {
   }
 
   return (
-    <Layout location={location} title={siteTitle}>
-      <Bio />
-      <ol style={{ listStyle: `none` }}>
+    <Layout location={location} title={siteTitle} pageType="blog">
+      <header className="blog-index-header">
+        <h1 className="main-heading">{siteTitle}</h1>
+        <p>
+          Notes and implementation guides on Oracle APEX, JavaScript, and
+          building software.
+        </p>
+      </header>
+      <ol className="blog-list">
         {posts.map(post => {
           const title = post.frontmatter.title || post.fields.slug
 

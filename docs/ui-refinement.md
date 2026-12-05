@@ -31,3 +31,21 @@ checks all seven routes at 320, 768, and 1280 pixels, including WCAG AA, keyboar
 client navigation, print wrapping, and reduced motion. New identity checks cover
 the gradient, centered portrait, and actual font loading. Desktop/mobile
 screenshots were compared against a separately built original release.
+
+## Page titles and mobile blog rhythm
+
+Removed the shared non-home title-like header: navigation already supplies the
+site context, and each content page now has one owned H1. The blog index owns its
+title in main content and uses a short introduction instead of the article-author
+bio block. Article author bios remain in their footers; the homepage portrait/name
+composition is preserved.
+
+Blog listing entries now use consistent separators and vertical spacing. Mobile
+blog/article pages use 20px reading gutters, smaller title scales, bounded heading
+and paragraph gaps, outside list markers, comfortable nested indentation, and
+compact keyboard-scrollable code blocks. Previous/next links stack on narrow
+screens. These screen-only rules preserve print wrapping and resume output.
+
+The production build, generated checks, and seven-route browser suite pass at
+320, 768, and 1280px. Added checks for one H1, no extra shared title component on
+content pages, and mobile reading gutters. Reviewed mobile blog/article screenshots.

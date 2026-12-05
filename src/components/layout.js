@@ -2,11 +2,14 @@ import * as React from "react"
 import { Link } from "gatsby"
 import ProfilePicture from "./profile-picture"
 
-const Layout = ({ location, title, children }) => {
+const Layout = ({ location, title, children, pageType = "page" }) => {
   const isRootPath = location.pathname === `${__PATH_PREFIX__}/`
-  const isBlogPath = /^\/blog\/?$/.test(location.pathname)
   return (
-    <div className="global-wrapper" data-is-root-path={isRootPath}>
+    <div
+      className="global-wrapper"
+      data-is-root-path={isRootPath}
+      data-page-type={isRootPath ? "home" : pageType}
+    >
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -26,23 +29,15 @@ const Layout = ({ location, title, children }) => {
           Resume
         </Link>
       </nav>
-      <header className="global-header">
-        {isRootPath ? (
-          <div>
-            <div className="profile-frame">
-              <ProfilePicture />
-            </div>
-            <h1 className="home-title">{title}</h1>
-            <p className="home-role">Software Architect</p>
+      {isRootPath && (
+        <header className="global-header">
+          <div className="profile-frame">
+            <ProfilePicture />
           </div>
-        ) : isBlogPath ? (
-          <h1 className="main-heading">{title}</h1>
-        ) : (
-          <Link className="header-link-home" to="/">
-            Kevin Herrarte
-          </Link>
-        )}
-      </header>
+          <h1 className="home-title">{title}</h1>
+          <p className="home-role">Software Architect</p>
+        </header>
+      )}
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>

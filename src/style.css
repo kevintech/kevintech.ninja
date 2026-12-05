@@ -901,3 +901,145 @@ a.project-preview {
     margin-top: 2rem;
   }
 }
+
+/* A page owns its title; navigation supplies the shared site context. */
+main > h1:first-child {
+  margin-top: 0;
+}
+.blog-index-header {
+  margin-bottom: 2rem;
+}
+.blog-index-header p {
+  margin: 1rem 0 0;
+  color: var(--color-text-light);
+}
+.blog-list {
+  list-style: none;
+  margin: 0;
+}
+.blog-list > li {
+  margin: 0;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--pink-flamingo-100);
+}
+.blog-list > li:first-child {
+  padding-top: 0;
+}
+.blog-list .post-list-item {
+  margin: 0;
+}
+.blog-list .post-list-item header {
+  margin-bottom: 0.75rem;
+}
+.blog-list .post-list-item h2 {
+  line-height: 1.35;
+}
+.blog-list .post-list-item small {
+  color: var(--color-text-light);
+}
+.blog-post > .article-header {
+  margin-bottom: 2rem;
+}
+.blog-post > .article-header h1 {
+  line-height: 1.2;
+}
+.blog-post > .article-header p {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+@media screen and (max-width: 42rem) {
+  .global-wrapper[data-page-type="blog"],
+  .global-wrapper[data-page-type="article"] {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+  .global-wrapper[data-page-type="blog"] .site-nav,
+  .global-wrapper[data-page-type="article"] .site-nav {
+    margin-bottom: 1.75rem;
+  }
+  .blog-index-header {
+    margin-bottom: 1.75rem;
+  }
+  .blog-index-header .main-heading,
+  .blog-post > .article-header h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+  .blog-index-header p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .blog-list > li {
+    padding-block: 1.5rem;
+  }
+  .blog-list .post-list-item h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+  .blog-post > .article-header {
+    margin-bottom: 1.5rem;
+  }
+  .blog-post section > p {
+    margin-bottom: 1.25rem;
+  }
+  .blog-post section h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+  .blog-post section h3 {
+    margin: 1.5rem 0 0.65rem;
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+  .blog-post section h4 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .blog-post section ul,
+  .blog-post section ol {
+    list-style-position: outside;
+    padding-left: 1.4rem;
+    margin: 0.75rem 0 1.25rem;
+  }
+  .blog-post section li {
+    margin-bottom: 0.65rem;
+  }
+  .blog-post section li > p {
+    margin-bottom: 0.65rem;
+  }
+  .blog-post section li > ul,
+  .blog-post section li > ol {
+    margin-block: 0.5rem;
+  }
+  .blog-post section blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+    font-size: 1rem;
+  }
+  .blog-post section pre[class*="language-"] {
+    margin: 1.25rem 0;
+    padding: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  .blog-post .gatsby-highlight {
+    margin-bottom: 1.5rem;
+  }
+  .blog-post footer .bio {
+    margin-block: 1.5rem;
+  }
+  .blog-post-nav ul {
+    gap: 1rem;
+  }
+  .blog-post-nav li {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+  .blog-post-nav a {
+    display: block;
+    padding-block: 0.65rem;
+  }
+}
