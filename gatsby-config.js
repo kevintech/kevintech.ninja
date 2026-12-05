@@ -9,15 +9,20 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `Gatsby Starter Blog`,
+    title: `Kevin Herrarte ~ Software Architect`,
+    blogTitle: `KevinTech's Blog`,
     author: {
-      name: `Kyle Mathews`,
-      summary: `who lives and works in San Francisco building useful things.`,
+      name: `Kevin Herrarte`,
+      email: `hello@kevintech.ninja`,
+      summary: `a Software Engineer who loves to code every day.`,
     },
-    description: `A starter blog demonstrating what Gatsby can do.`,
-    siteUrl: `https://gatsbystarterblogsource.gatsbyjs.io/`,
+    description: `Software Architect building Oracle APEX, PL/SQL, and JavaScript web and mobile solutions. Explore projects, writing, and professional experience.`,
+    siteUrl: `https://kevintech.ninja/`,
     social: {
-      twitter: `kylemathews`,
+      twitter: `kevin_tech`,
+      instagram: `kevintech.ninja`,
+      github: `kevintech`,
+      linkedin: `kherrarte`,
     },
   },
   plugins: [
@@ -80,8 +85,10 @@ module.exports = {
                 return Object.assign({}, node.frontmatter, {
                   description: node.excerpt,
                   date: node.frontmatter.date,
-                  url: site.siteMetadata.siteUrl + node.fields.slug,
-                  guid: site.siteMetadata.siteUrl + node.fields.slug,
+                  url: new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                    .href,
+                  guid: new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                    .href,
                   custom_elements: [{ "content:encoded": node.html }],
                 })
               })
@@ -102,23 +109,35 @@ module.exports = {
               }
             }`,
             output: "/rss.xml",
-            title: "Gatsby Starter Blog RSS Feed",
+            title: "KevinTech's Blog RSS Feed",
           },
         ],
       },
     },
     {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        serialize: ({ path }) => {
+          return {
+            url: path,
+            changefreq: `weekly`,
+            priority: 0.7,
+          }
+        },
+      },
+    },
+    {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Gatsby Starter Blog`,
-        short_name: `Gatsby`,
+        name: `KevinTech's Blog`,
+        short_name: `KevinTech`,
         start_url: `/`,
         background_color: `#ffffff`,
         // This will impact how browsers show your PWA/website
         // https://css-tricks.com/meta-theme-color-and-trickery/
-        // theme_color: `#663399`,
+        theme_color: `#831790`,
         display: `minimal-ui`,
-        icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+        icon: `src/images/kevintech-icon.png`, // This path is relative to the root of the site.
       },
     },
   ],

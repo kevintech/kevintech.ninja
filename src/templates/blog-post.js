@@ -4,26 +4,29 @@ import { Link, graphql } from "gatsby"
 import Bio from "../components/bio"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import { makeCodeBlocksFocusable } from "../utils/article-html"
 
 const BlogPostTemplate = ({
   data: { previous, next, site, markdownRemark: post },
   location,
 }) => {
-  const siteTitle = site.siteMetadata?.title || `Title`
+  const siteTitle = site.siteMetadata?.blogTitle || `Title`
 
   return (
-    <Layout location={location} title={siteTitle}>
+    <Layout location={location} title={siteTitle} pageType="article">
       <article
         className="blog-post"
         itemScope
         itemType="http://schema.org/Article"
       >
-        <header>
+        <header className="article-header">
           <h1 itemProp="headline">{post.frontmatter.title}</h1>
           <p>{post.frontmatter.date}</p>
         </header>
         <section
-          dangerouslySetInnerHTML={{ __html: post.html }}
+          dangerouslySetInnerHTML={{
+            __html: makeCodeBlocksFocusable(post.html),
+          }}
           itemProp="articleBody"
         />
         <hr />
@@ -64,8 +67,13 @@ const BlogPostTemplate = ({
 export const Head = ({ data: { markdownRemark: post } }) => {
   return (
     <Seo
+      pathname={post.fields.slug}
+      type="BlogPosting"
       title={post.frontmatter.title}
       description={post.frontmatter.description || post.excerpt}
+      keywords={post.frontmatter.keywords}
+      datePublished={post.frontmatter.datePublished}
+      dateModified={post.frontmatter.dateModified}
     />
   )
 }
@@ -80,17 +88,23 @@ export const pageQuery = graphql`
   ) {
     site {
       siteMetadata {
-        title
+        blogTitle
       }
     }
     markdownRemark(id: { eq: $id }) {
       id
+      fields {
+        slug
+      }
       excerpt(pruneLength: 160)
       html
       frontmatter {
         title
         date(formatString: "MMMM DD, YYYY")
+        datePublished: date
+        dateModified
         description
+        keywords
       }
     }
     previous: markdownRemark(id: { eq: $previousPostId }) {

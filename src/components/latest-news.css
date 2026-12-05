@@ -1,0 +1,31 @@
+.latest_news {
+  border: 1px solid var(--pink-flamingo-100);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #fdf7ff, #fff);
+  padding: 1.5rem;
+  margin-top: 2.5rem;
+}
+.latest_news .post-list-item {
+  margin: 1rem 0 1.5rem;
+}
+.latest_news .post-list-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.latest_news .post-list-item small {
+  color: var(--color-text-light);
+}
+.latest_news ol,
+.latest_news li {
+  margin-bottom: 0;
+}
+.all_posts_link {
+  border-radius: 1.5rem;
+  color: #fff;
+  display: inline-block;
+  font: 600 0.8rem var(--font-heading);
+  letter-spacing: 0.04em;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}

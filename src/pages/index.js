@@ -1,94 +1,58 @@
 import * as React from "react"
-import { Link, graphql } from "gatsby"
-
-import Bio from "../components/bio"
+import { Link } from "gatsby"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import CareerSummary from "../components/career-summary"
+import LatestNews from "../components/latest-news"
+import ContactLinks from "../components/contact-links"
+import Projects from "../components/projects"
+import Speaking from "../components/speaking"
 
-const BlogIndex = ({ data, location }) => {
-  const siteTitle = data.site.siteMetadata?.title || `Title`
-  const posts = data.allMarkdownRemark.nodes
-
-  if (posts.length === 0) {
-    return (
-      <Layout location={location} title={siteTitle}>
-        <Bio />
-        <p>
-          No blog posts found. Add markdown posts to "content/blog" (or the
-          directory you specified for the "gatsby-source-filesystem" plugin in
-          gatsby-config.js).
-        </p>
-      </Layout>
-    )
-  }
-
+export default function Home({ location }) {
   return (
-    <Layout location={location} title={siteTitle}>
-      <Bio />
-      <ol style={{ listStyle: `none` }}>
-        {posts.map(post => {
-          const title = post.frontmatter.title || post.fields.slug
-
-          return (
-            <li key={post.fields.slug}>
-              <article
-                className="post-list-item"
-                itemScope
-                itemType="http://schema.org/Article"
-              >
-                <header>
-                  <h2>
-                    <Link to={post.fields.slug} itemProp="url">
-                      <span itemProp="headline">{title}</span>
-                    </Link>
-                  </h2>
-                  <small>{post.frontmatter.date}</small>
-                </header>
-                <section>
-                  <p
-                    dangerouslySetInnerHTML={{
-                      __html: post.frontmatter.description || post.excerpt,
-                    }}
-                    itemProp="description"
-                  />
-                </section>
-              </article>
-            </li>
-          )
-        })}
-      </ol>
+    <Layout location={location} title="Kevin Herrarte">
+      <CareerSummary />
+      <div className="primary-actions">
+        <a className="action-button" href="mailto:hello@kevintech.ninja">
+          Get in touch
+        </a>
+        <Link to="/resume/">View resume</Link>
+      </div>
+      <ContactLinks compact />
+      <Projects />
+      <LatestNews />
+      <Speaking />
+      <section id="career-summary" aria-labelledby="career-heading">
+        <h2 id="career-heading">Architecture through delivery</h2>
+        <p>
+          My experience spans healthcare, finance, energy, and business
+          applications—from customer-facing interfaces and system integrations
+          to mobile approvals and legacy modernization.
+        </p>
+        <p>
+          At Viscosity North America, I lead Oracle-platform solutions with
+          agile teams. Earlier roles at Autoweb and Research Mobile built my
+          foundation in web performance, front-end engineering, and end-to-end
+          software delivery.
+        </p>
+        <Link to="/resume/">
+          Explore my experience and technical background →
+        </Link>
+      </section>
     </Layout>
   )
 }
-
-export default BlogIndex
-
-/**
- * Head export to define metadata for the page
- *
- * See: https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
- */
-export const Head = () => <Seo title="All posts" />
-
-export const pageQuery = graphql`
-  {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-    allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
-      nodes {
-        excerpt
-        fields {
-          slug
-        }
-        frontmatter {
-          date(formatString: "MMMM DD, YYYY")
-          title
-          description
-        }
-      }
-    }
-  }
-`
+export const Head = () => (
+  <Seo
+    pathname="/"
+    type="ProfilePage"
+    keywords={[
+      "kevintech",
+      "javascript",
+      "react",
+      "plsql",
+      "oracle apex",
+      "software architect",
+    ]}
+  />
+)

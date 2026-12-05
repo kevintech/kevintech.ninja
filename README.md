@@ -1,99 +1,87 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.com">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's blog starter
-</h1>
+# Kevin Herrarte · kevintech.ninja
 
-Kick off your project with this blog boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Personal website, portfolio, resume, and software development blog built with
+Gatsby, React, and Markdown. Site content is on `kevintech-netlify-release`;
+PR #1 proposes the enhancements to this fork's `master`.
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.com/docs/gatsby-starters/)._
+## Local development
 
-## 🚀 Quick start
+Use **Node 24.20.0** (`.nvmrc` / `.node-version`) and **npm 11.19.0**.
 
-1.  **Create a Gatsby site.**
+```sh
+npm ci
+npm start
+```
 
-    Use the Gatsby CLI ([install instructions](https://www.gatsbyjs.com/docs/tutorial/getting-started/part-0/#gatsby-cli)) to create a new site, specifying the blog starter.
+The development site runs at http://localhost:8000. Gatsby's development GraphQL
+explorer is at http://localhost:8000/\_\_\_graphql.
 
-    ```shell
-    # create a new Gatsby site using the blog starter
-    gatsby new my-blog-starter https://github.com/gatsbyjs/gatsby-starter-blog
-    ```
+```sh
+npm test             # Feed, metadata, and deploy-header regression checks
+npm run build        # Production output in public/
+npm run check:built  # Generated routes, images, metadata, feed, and sitemap
+npm run check        # All of the above
+npm run serve        # Serve the production build at http://localhost:9000
+npm run clean        # Clear Gatsby output/cache after dependency changes
+```
 
-1.  **Start developing.**
+Browser checks start their own production server. Install the Chromium test
+browser once, then run the responsive, keyboard, print, routing, and accessibility
+checks:
 
-    Navigate into your new site’s directory and start it up.
+```sh
+npx playwright install chromium
+npm run check:browser
+```
 
-    ```shell
-    cd my-blog-starter/
-    gatsby develop
-    ```
+## Content and portfolio
 
-1.  **Open the source code and start editing!**
+- Add articles under `content/blog/<slug>/index.md`. Directory names define public
+  URLs; preserve published slugs. Put article images beside the Markdown.
+- Frontmatter supports `title`, ISO `date`, optional `description`, `keywords`,
+  and an optional genuine ISO `dateModified`. Human-readable dates are separate
+  from machine-readable metadata. Articles and their HTML are author-controlled.
+- Homepage: `src/pages/index.js`. Projects and speaking history:
+  `src/components/projects.js` and `src/components/speaking.js`.
+- Home shows a short career overview. The detailed resume uses
+  `src/data/resume.js` for employment, grouped technical tools, education, and
+  eight Viscosity engagements. Project durations describe involvement and are
+  not a sequential timeline. Research Mobile's end year is confirmed as 2016.
+- The `/resume/` print button saves a concise professional resume as PDF. Expanded
+  engagement details and additional training remain available online and are
+  omitted from the concise print layout. Review the output before sharing it.
+- Certificate placeholders are intentionally retained for verified links later.
+- Update author/domain/social information in `gatsby-config.js`. The portrait
+  used for social previews is generated at 1200 × 630 from `photo25.jpg`.
+- RSS is `/rss.xml`; sitemap discovery starts at `/sitemap-index.xml`.
 
-    Your site is now running at `http://localhost:8000`!
+## Deployment and checks
 
-    Note: You'll also see a second link: `http://localhost:8000/___graphql`. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby Tutorial](https://www.gatsbyjs.com/docs/tutorial/getting-started/part-4/#use-graphiql-to-explore-the-data-layer-and-write-graphql-queries).
+`netlify.toml` pins the runtime and runs unit tests, production build, and generated
+output checks before publishing `public/`. `scripts/prepare-deploy.js` adds
+`X-Robots-Tag: noindex, nofollow` only to Netlify deploy-preview and branch-deploy
+contexts, and removes the retired starter favicon from restored build output. Canonical URLs always point to the production domain. Missing routes
+use Gatsby's generated `404.html`; no catch-all SPA rewrite is configured.
 
-    Open the `my-blog-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+The production branch, custom domain, HTTPS/domain redirects, environment
+variables, deploy previews, and rollback permissions remain Netlify account
+settings. This change does not select a production branch. Before promotion,
+review a deploy preview, check the final HTML and HTTP statuses, and preserve the
+previous known-good deploy for rollback. Pushing a branch configured for automatic
+production builds can trigger a Netlify deploy.
 
-## 🚀 Quick start (Netlify)
+GitHub Actions checks clean installs, tests, generated output, and Chromium
+accessibility/navigation at mobile and desktop widths. `npm audit` is a separate
+maintenance check: review dependency paths and actual exposure, especially for
+build/development tools; do not apply forced downgrade suggestions blindly.
 
-Deploy this starter with one click on [Netlify](https://app.netlify.com/signup):
+## Maintenance
 
-[<img src="https://www.netlify.com/img/deploy/button.svg" alt="Deploy to Netlify" />](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-blog)
+This fork tracks `gatsbyjs/gatsby-starter-blog` history through upstream commit
+`d75052245100ae3c98807c5f38c6e7ec68910e74`. Personal source and article content are
+preserved. Upgrade Gatsby and related plugins together, retain the lockfile, and
+run all checks under the pinned runtime.
 
-## 🧐 What's inside?
-
-A quick look at the top-level files and directories you'll see in a typical Gatsby project.
-
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package.json
-    └── README.md
-
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
-
-1.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
-
-1.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
-
-1.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.com/docs/reference/config-files/gatsby-browser/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-1.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.com/docs/reference/config-files/gatsby-config/) for more detail).
-
-1.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.com/docs/reference/config-files/gatsby-node/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-1.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.com/docs/reference/config-files/gatsby-ssr/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-1.  **`LICENSE`**: This Gatsby starter is licensed under the 0BSD license. This means that you can see this file as a placeholder and replace it with your own license.
-
-1.  **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-1.  **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.com/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.com/docs/tutorial/getting-started/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.com/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[Build, Deploy, and Host On Netlify](https://netlify.com)
-
-The fastest way to combine your favorite tools and APIs to build the fastest sites, stores, and apps for the web. And also the best place to build, deploy, and host your Gatsby sites.
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+See the original [assessment](docs/website-assessment.md) and the
+[implementation record](docs/enhancements.md) for decisions, remaining limitations,
+and hosting checks. The Gatsby starter's 0BSD license is retained in `LICENSE`.

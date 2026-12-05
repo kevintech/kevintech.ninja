@@ -1,0 +1,33 @@
+.education {
+  list-style: none;
+  margin: 1.58rem 0;
+}
+
+.education li > .education__certificates {
+  display: block;
+  text-align: left;
+}
+
+.education li > .education__certificates > a,
+.education li > .education__certificates > a:visited {
+  color: var(--color-primary, #209cee);
+  margin: 0 0.75em 0 0;
+}
+
+.education li > .education__certificates > a::after {
+  content: ",";
+}
+
+.education li > .education__date {
+  color: #4f5969;
+  display: block;
+}
+
+.education li > .education__entity {
+  display: block;
+}
+
+.education li > .education__title {
+  display: block;
+  font-weight: bold;
+}
